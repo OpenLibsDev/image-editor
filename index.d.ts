@@ -1,4 +1,4 @@
-// Type definitions for @openlibsdev/image-editor 1.0.0
+// Type definitions for @openlibsdev/image-editor 1.0.1
 // Generated from the library's own exports by tools/build_repos.py. Documentation: https://openlibs.dev/en/lib/image-editor/
 /** Data and helpers of the image editor: color palette, shapes, color conversion and named colors in 29 languages. */
 declare const ImageEditor: {

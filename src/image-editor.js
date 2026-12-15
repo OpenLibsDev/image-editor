@@ -45,7 +45,7 @@ const SHAPES={
   bubble:'M4 4 h16 a2 2 0 0 1 2 2 v9 a2 2 0 0 1 -2 2 H9 l-5 4 v-4 a2 2 0 0 1 -2 -2 V6 a2 2 0 0 1 2 -2 z',
 };
 
-const APP = { name: "Image-Editor", version: "1.0.0" };
+const APP = { name: "Image-Editor", version: "1.0.1" };
 const ImageEditor = { APP, EXTRA, hexA, toHex, starPoints, LBL, PALETTE, SHAPES, listNamedColors, namedColorTexts, findNamedColor, textFontData };
 export default ImageEditor;
 export { APP, EXTRA, hexA, toHex, starPoints, LBL, PALETTE, SHAPES, listNamedColors, namedColorTexts, findNamedColor, textFontData };

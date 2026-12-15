@@ -1,6 +1,6 @@
 {
   "name": "@openlibsdev/image-editor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Data and helpers of the image editor: color palette, shapes, color conversion and named colors in 29 languages.",
   "type": "module",
   "main": "./src/image-editor.js",
