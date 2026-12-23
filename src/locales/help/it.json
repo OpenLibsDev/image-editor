@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Schermo e strumenti",
+   "L’area di lavoro con la sua barra degli strumenti è a destra (in alto su un telefono), le schede Proprietà e Livelli a sinistra (in basso su un telefono). Strumenti: selezione, pennello, gomma, contagocce, linea, freccia, rettangolo, ellisse, triangolo, stella, penna (curve), testo e ritaglio. Trascina sull’area di lavoro per disegnare una forma."
+  ],
+  [
+   "Colori e pennello",
+   "Contorno e Riempimento hanno ciascuno un pulsante colore e un campo per un nome di colore ImageMagick; «Riempi le forme» attiva il riempimento. Scegli un pennello (matita, spray o cerchi), la sua larghezza e opacità."
+  ],
+  [
+   "Testo",
+   "Fai clic con lo strumento testo e digita. Con un testo selezionato, il blocco di testo imposta il testo, il carattere (o un tuo file di carattere), la dimensione, grassetto, corsivo, sottolineato, l’allineamento, la spaziatura e l’interlinea."
+  ],
+  [
+   "Oggetti e allineamento",
+   "Porta avanti, porta indietro, duplica, ribalta, elimina, raggruppa e separa, aggiungi un’ombra. Allinea gli oggetti a sinistra, al centro, a destra, in alto, nel mezzo o in basso, o distribuiscili in modo uniforme."
+  ],
+  [
+   "Sfumature, fusione e filtri",
+   "Applica una sfumatura a due colori con un angolo, scegli una modalità di fusione e aggiungi forme dalla libreria. Per le immagini: bianco e nero, seppia, inverti, vintage, sfocatura, luminosità, contrasto e saturazione."
+  ],
+  [
+   "Area di lavoro, vista e livelli",
+   "Imposta il colore o la trasparenza dello sfondo e la dimensione dell’area di lavoro; griglia, aggancio e guide aiutano a posizionare. Ingrandisci con i pulsanti sotto l’area di lavoro o passa a schermo intero. La scheda Livelli elenca ogni oggetto: selezionalo, nascondilo, bloccalo, riordinalo o eliminalo."
+  ],
+  [
+   "Esportazione e progetti",
+   "Esporta salva PNG (con trasparenza), JPEG, SVG o il progetto (.json); Importa apre un progetto o un’immagine. Il lavoro non salvato si può recuperare dalla finestra Importa."
+  ],
+  [
+   "Scorciatoie da tastiera",
+   "La lettera accanto al nome di uno strumento lo seleziona; Canc o Backspace — rimuovi l’oggetto selezionato; Ctrl+Z / Ctrl+Y — annulla / ripeti; Esc — annulla l’operazione."
+  ]
+ ]
+}

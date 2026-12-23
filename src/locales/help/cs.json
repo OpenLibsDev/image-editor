@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Obrazovka a nástroje",
+   "Plátno s lištou nástrojů je vpravo (na telefonu nahoře), karty Vlastnosti a Vrstvy vlevo (na telefonu dole). Nástroje: výběr, štětec, guma, kapátko, čára, šipka, obdélník, elipsa, trojúhelník, hvězda, pero (křivky), text a oříznutí. Tažením po plátně nakreslíte tvar."
+  ],
+  [
+   "Barvy a štětec",
+   "Obrys a Výplň mají tlačítko barvy a pole pro název barvy ImageMagick; „Vyplňovat tvary“ zapne výplň. Zvolte štětec (tužka, sprej nebo kruhy), jeho šířku a krytí."
+  ],
+  [
+   "Text",
+   "Klikněte nástrojem text a pište. Když je text vybraný, blok textu nastavuje text, písmo (nebo vlastní soubor písma), velikost, tučné, kurzívu, podtržení, zarovnání, mezery mezi písmeny a výšku řádku."
+  ],
+  [
+   "Objekty a zarovnání",
+   "Přenést dopředu, poslat dozadu, duplikovat, převrátit, smazat, seskupit a zrušit seskupení, přidat stín. Zarovnejte objekty vlevo, na střed, vpravo, nahoru, doprostřed nebo dolů, nebo je rovnoměrně rozmístěte."
+  ],
+  [
+   "Přechody, prolnutí a filtry",
+   "Použijte dvoubarevný přechod pod úhlem, zvolte režim prolnutí a přidávejte tvary z knihovny. Pro obrázky: černobílý, sépie, inverze, vintage, rozmazání, jas, kontrast a sytost."
+  ],
+  [
+   "Plátno, zobrazení a vrstvy",
+   "Nastavte barvu nebo průhlednost pozadí a velikost plátna; mřížka, přichytávání a vodítka pomáhají s umístěním. Přibližujte tlačítky pod plátnem nebo přepněte na celou obrazovku. Karta Vrstvy ukazuje každý objekt: vyberte jej, skryjte, zamkněte, změňte pořadí nebo smažte."
+  ],
+  [
+   "Export a projekty",
+   "Export uloží PNG (s průhledností), JPEG, SVG nebo projekt (.json); Import otevře projekt nebo obrázek. Neuloženou práci lze obnovit v okně Importu."
+  ],
+  [
+   "Klávesové zkratky",
+   "Písmeno vedle názvu nástroje ho vybere; Delete nebo Backspace — smazat vybraný objekt; Ctrl+Z / Ctrl+Y — zpět / znovu; Esc — zrušit."
+  ]
+ ]
+}

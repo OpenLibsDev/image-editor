@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Bildschirm und Werkzeuge",
+   "Die Arbeitsfläche mit ihrer Werkzeugleiste ist rechts (auf dem Handy oben), die Reiter Eigenschaften und Ebenen links (auf dem Handy unten). Werkzeuge: Auswahl, Pinsel, Radierer, Pipette, Linie, Pfeil, Rechteck, Ellipse, Dreieck, Stern, Zeichenstift (Kurven), Text und Zuschneiden. Ziehen Sie auf der Arbeitsfläche, um eine Form zu zeichnen."
+  ],
+  [
+   "Farben und Pinsel",
+   "Kontur und Füllung haben je eine Farbtaste und ein Feld für einen ImageMagick-Farbnamen; „Formen füllen“ schaltet die Füllung ein. Wählen Sie einen Pinsel (Bleistift, Spray oder Kreise), seine Breite und Deckkraft."
+  ],
+  [
+   "Text",
+   "Klicken Sie mit dem Textwerkzeug und tippen Sie. Ist ein Text ausgewählt, legt der Textblock den Text, die Schrift (oder eine eigene Schriftdatei), Größe, fett, kursiv, unterstrichen, Ausrichtung, Zeichenabstand und Zeilenhöhe fest."
+  ],
+  [
+   "Objekte und Ausrichtung",
+   "Nach vorn, nach hinten, duplizieren, spiegeln, löschen, gruppieren und Gruppierung aufheben sowie einen Schatten hinzufügen. Richten Sie Objekte links, mittig, rechts, oben, in der Mitte oder unten aus oder verteilen Sie sie gleichmäßig."
+  ],
+  [
+   "Verläufe, Mischmodi und Filter",
+   "Wenden Sie einen zweifarbigen Verlauf in einem Winkel an, wählen Sie einen Mischmodus und fügen Sie Formen aus der Bibliothek hinzu. Für Bilder: Schwarzweiß, Sepia, Invertieren, Vintage, Weichzeichnen, Helligkeit, Kontrast und Sättigung."
+  ],
+  [
+   "Arbeitsfläche, Ansicht und Ebenen",
+   "Legen Sie Hintergrundfarbe oder Transparenz und die Größe der Arbeitsfläche fest; Raster, Einrasten und Hilfslinien helfen beim Platzieren. Zoomen Sie mit den Tasten unter der Arbeitsfläche oder wechseln Sie in den Vollbildmodus. Der Reiter Ebenen listet jedes Objekt: auswählen, ausblenden, sperren, umordnen oder löschen."
+  ],
+  [
+   "Export und Projekte",
+   "Export speichert PNG (mit Transparenz), JPEG, SVG oder das Projekt (.json); Import öffnet ein Projekt oder ein Bild. Nicht gespeicherte Arbeit lässt sich im Import-Fenster wiederherstellen."
+  ],
+  [
+   "Tastenkürzel",
+   "Der Buchstabe neben dem Werkzeugnamen wählt das Werkzeug; Entf oder Rücktaste — ausgewähltes Objekt entfernen; Strg+Z / Strg+Y — rückgängig / wiederholen; Esc — abbrechen."
+  ]
+ ]
+}

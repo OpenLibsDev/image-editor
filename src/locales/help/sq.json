@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Ekrani dhe mjetet",
+   "Kanavaca me shiritin e saj të mjeteve është djathtas (lart në telefon), skedat Vetitë dhe Shtresat majtas (poshtë në telefon). Mjetet: përzgjedhje, furçë, gomë, pikatore, vijë, shigjetë, drejtkëndësh, elips, trekëndësh, yll, pendë (lakore), tekst dhe prerje. Tërhiqni mbi kanavacë për të vizatuar një formë."
+  ],
+  [
+   "Ngjyrat dhe furça",
+   "Kontura dhe Mbushja kanë secila një buton ngjyre dhe një fushë për emrin e ngjyrës ImageMagick; «Mbush format» aktivizon mbushjen. Zgjidhni një furçë (laps, spërkatës ose rrathë), trashësinë dhe patejdukshmërinë."
+  ],
+  [
+   "Teksti",
+   "Klikoni me mjetin e tekstit dhe shkruani. Kur një tekst është i përzgjedhur, blloku i tekstit cakton tekstin, shkronjat (ose skedarin tuaj të shkronjave), madhësinë, të trasha, të pjerrëta, të nënvizuara, rreshtimin, hapësirën mes shkronjave dhe lartësinë e rreshtit."
+  ],
+  [
+   "Objektet dhe rreshtimi",
+   "Sill përpara, dërgo prapa, dyfisho, pasqyro, fshi, grupo dhe çgrupo, shto hije. Rreshtoni objektet majtas, në qendër, djathtas, lart, në mes ose poshtë, ose shpërndajini njëtrajtësisht."
+  ],
+  [
+   "Gradientët, përzierja dhe filtrat",
+   "Aplikoni një gradient me dy ngjyra në një kënd, zgjidhni një mënyrë përzierjeje dhe shtoni forma nga biblioteka. Për imazhet: bardhezi, sepia, përmbysje, vintage, turbullim, ndriçim, kontrast dhe ngopje."
+  ],
+  [
+   "Kanavaca, pamja dhe shtresat",
+   "Caktoni ngjyrën ose tejdukshmërinë e sfondit dhe madhësinë e kanavacës; rrjeta, ngjitja dhe udhëzuesit ndihmojnë në vendosje. Zmadhoni me butonat nën kanavacë ose kaloni në ekran të plotë. Skeda Shtresat tregon çdo objekt: përzgjidheni, fshiheni, kyçeni, rirenditeni ose fshijeni."
+  ],
+  [
+   "Eksporti dhe projektet",
+   "Eksporti ruan PNG (me tejdukshmëri), JPEG, SVG ose projektin (.json); Importi hap një projekt ose një imazh. Puna e paruajtur mund të rikthehet në dritaren Import."
+  ],
+  [
+   "Shkurtore tastiere",
+   "Shkronja pranë emrit të mjetit e zgjedh atë; Delete ose Backspace — hiq objektin e përzgjedhur; Ctrl+Z / Ctrl+Y — zhbëj / ribëj; Esc — anulo."
+  ]
+ ]
+}

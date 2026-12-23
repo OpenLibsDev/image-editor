@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Layar dan alat",
+   "Kanvas dengan bilah alatnya ada di kanan (di atas pada ponsel), tab Properti dan Lapisan di kiri (di bawah pada ponsel). Alat: pilih, kuas, penghapus, pipet, garis, panah, persegi panjang, elips, segitiga, bintang, pena (kurva), teks dan pangkas. Seret di kanvas untuk menggambar bentuk."
+  ],
+  [
+   "Warna dan kuas",
+   "Garis tepi dan Isian masing-masing punya tombol warna dan kolom untuk nama warna ImageMagick; “Isi bentuk” menyalakan isian. Pilih kuas (pensil, semprot atau lingkaran), lebar dan opasitasnya."
+  ],
+  [
+   "Teks",
+   "Klik dengan alat teks dan ketik. Saat teks dipilih, blok teks mengatur teks, fon (atau berkas fon Anda sendiri), ukuran, tebal, miring, garis bawah, perataan, jarak huruf dan tinggi baris."
+  ],
+  [
+   "Objek dan perataan",
+   "Bawa ke depan, kirim ke belakang, gandakan, cerminkan, hapus, kelompokkan dan pisahkan kelompok, serta tambahkan bayangan. Ratakan objek ke kiri, tengah, kanan, atas, tengah vertikal atau bawah, atau sebarkan secara merata."
+  ],
+  [
+   "Gradien, pencampuran dan filter",
+   "Terapkan gradien dua warna dengan sudut tertentu, pilih mode campuran dan tambahkan bentuk dari pustaka. Untuk gambar: hitam putih, sepia, invers, vintage, buram, kecerahan, kontras dan saturasi."
+  ],
+  [
+   "Kanvas, tampilan dan lapisan",
+   "Atur warna atau transparansi latar dan ukuran kanvas; kisi, penjajaran dan garis bantu membantu penempatan. Perbesar dengan tombol di bawah kanvas atau beralih ke layar penuh. Tab Lapisan mencantumkan setiap objek: pilih, sembunyikan, kunci, ubah urutan atau hapus."
+  ],
+  [
+   "Ekspor dan proyek",
+   "Ekspor menyimpan PNG (dengan transparansi), JPEG, SVG atau proyek (.json); Impor membuka proyek atau gambar. Pekerjaan yang belum disimpan dapat dipulihkan dari jendela Impor."
+  ],
+  [
+   "Pintasan papan ketik",
+   "Huruf di samping nama alat memilih alat itu; Delete atau Backspace — hapus objek terpilih; Ctrl+Z / Ctrl+Y — urungkan / ulangi; Esc — batal."
+  ]
+ ]
+}

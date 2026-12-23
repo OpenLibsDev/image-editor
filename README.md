@@ -1,10 +1,15 @@
-# ImageEditor
+# Image editor
 
 **Data and helpers of the image editor: color palette, shapes, color conversion and named colors in 29 languages.**
 
-[Live demo](https://openlibs.dev/en/app/image-editor/) · [Documentation](https://openlibs.dev/en/lib/image-editor/) · [npm](https://www.npmjs.com/package/@openlibsdev/image-editor) · [All packages of @openlibsdev](https://www.npmjs.com/org/openlibsdev) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
+[Live app](https://openlibs.dev/en/app/image-editor/) · [Documentation](https://openlibs.dev/en/lib/image-editor/) · [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/image-editor) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
 
-An ES module without a UI, the engine of the free [Image editor app](https://openlibs.dev/en/app/image-editor/) on OpenLibs. It runs in the browser; files are processed locally and are not uploaded anywhere. The library has no interface texts, so the language of your UI is up to you.
+`@openlibsdev/image-editor` is the code of the free [Image editor](https://openlibs.dev/en/app/image-editor/) app on OpenLibs, in two parts:
+
+- **the library** — `import ImageEditor from "@openlibsdev/image-editor"`: an ES module with no interface and no texts, for your own UI;
+- **the app** — `import { init } from "@openlibsdev/image-editor/ui"`: the same app as on openlibs.dev, with its HTML template, styles, texts in 29 languages and a light and a dark theme, built on [App-Kit](https://github.com/OpenLibsDev/app-kit).
+
+It runs in the browser: files are processed on the device and are not uploaded anywhere. Free, no sign-up.
 
 ## Install
 
@@ -12,35 +17,15 @@ An ES module without a UI, the engine of the free [Image editor app](https://ope
 npm install @openlibsdev/image-editor
 ```
 
-```js
-import ImageEditor from "@openlibsdev/image-editor";
+The app also needs `@openlibsdev/app-kit`, `bootstrap` and `fabric`:
+
+```sh
+npm install @openlibsdev/app-kit bootstrap fabric
 ```
 
-Or straight in a page, without a build step (jsDelivr resolves the dependencies):
+Or install nothing: the import maps below load everything from jsDelivr.
 
-```html
-<script type="module">
-  import ImageEditor from "https://cdn.jsdelivr.net/npm/@openlibsdev/image-editor@1.0.1/+esm";
-</script>
-```
-
-### Files loaded at run time
-
-The library loads some files only when they are needed (`@imagemagick/magick-wasm/magick.wasm`, `google-fonts/`, `dejavu-fonts/`). It finds them through the page's import map, so add these entries (or point them at your own copies):
-
-```html
-<script type="importmap">
-{
-  "imports": {
-    "@imagemagick/magick-wasm/magick.wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/magick.wasm",
-    "google-fonts/": "https://fonts.googleapis.com/",
-    "dejavu-fonts/": "https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/"
-  }
-}
-</script>
-```
-
-## Usage
+## The library
 
 ```js
 import ImageEditor from "@openlibsdev/image-editor";
@@ -50,42 +35,169 @@ console.log(ImageEditor.hexA("#0d6efd", 0.5));
 const color = await ImageEditor.findNamedColor("dark blue", "en");
 ```
 
-## API
+Without a build step:
 
-- `ImageEditor.toHex(c)` — Any CSS color → #rrggbb.
-- `ImageEditor.hexA(hex, a)` — Color with transparency.
-- `ImageEditor.PALETTE` — Default palette.
-- `ImageEditor.SHAPES` — Shapes.
-- `ImageEditor.starPoints()` — Points of a star shape.
-- `ImageEditor.findNamedColor(text, lang)` — Finds a named color by its name in the given language ("dark blue" → #00008b).
-- `ImageEditor.listNamedColors(lang)` — Lists the named colors with their names in the given language.
+```html
+<script type="module">
+  import ImageEditor from "https://cdn.jsdelivr.net/npm/@openlibsdev/image-editor@1.1.0/+esm";
+</script>
+```
+
+### Files loaded at run time
+
+Some files are loaded only when they are needed (`@imagemagick/magick-wasm`, `@imagemagick/magick-wasm/magick.wasm`, `dejavu-fonts/`, `google-fonts/`, `imagetracerjs`, `jspdf`). The library finds them through the page's import map, so add these entries (or point them at your own copies):
+
+```html
+<script type="importmap">
+{
+  "imports": {
+    "@imagemagick/magick-wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/index.js",
+    "@imagemagick/magick-wasm/magick.wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/magick.wasm",
+    "dejavu-fonts/": "https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/",
+    "google-fonts/": "https://fonts.googleapis.com/",
+    "imagetracerjs": "https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/+esm",
+    "jspdf": "https://cdn.jsdelivr.net/npm/jspdf@4.2.1/+esm"
+  }
+}
+</script>
+```
+
+### API
+
+- `ImageEditor.APP` — Name and version of the library: {name, version}.
 - `ImageEditor.EXTRA` — Names of the object properties saved with a project besides the standard ones (name, lock, id, blend mode).
 - `ImageEditor.LBL` — Default layer names by object type (rectangle, ellipse, text, image, group, …).
+- `ImageEditor.PALETTE` — Default palette.
+- `ImageEditor.SHAPES` — Shapes.
+- `ImageEditor.findNamedColor(text, lang)` — Finds a named color by its name in the given language ("dark blue" → #00008b).
+- `ImageEditor.hexA(hex, a)` — Color with transparency.
+- `ImageEditor.listNamedColors(lang)` — Lists the named colors with their names in the given language.
 - `ImageEditor.namedColorTexts(lang)` — Labels of the color field in the given language (the texts of the color picker), English for a missing language.
+- `ImageEditor.starPoints()` — Points of a star shape.
 - `ImageEditor.textFontData` — Data for a text and font block: the font list, loading a font style, adding a font file, the block's labels in a language and the default values.
-- `ImageEditor.APP` — Name and version of the library: {name, version}.
-
+- `ImageEditor.toHex(c)` — Any CSS color → #rrggbb.
 
 The full reference, in 29 languages: https://openlibs.dev/en/lib/image-editor/ · TypeScript types: `index.d.ts`.
 
+## The app
+
+The whole app in a page of yours: Bootstrap 5.3 for the look, an import map for the modules, an element where the app goes.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image editor</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "@openlibsdev/image-editor": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-editor@1.1.0/src/image-editor.js",
+      "@openlibsdev/image-editor/ui": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-editor@1.1.0/src/image-editor_ui.js",
+      "@openlibsdev/image-editor/": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-editor@1.1.0/",
+      "@openlibsdev/image-forge": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/src/image-forge.js",
+      "@openlibsdev/image-forge/ui": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/src/image-forge_ui.js",
+      "@openlibsdev/image-forge/": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/",
+      "@openlibsdev/font-forge": "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/src/font-forge.js",
+      "@openlibsdev/font-forge/ui": "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/src/font-forge_ui.js",
+      "@openlibsdev/font-forge/": "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/",
+      "@openlibsdev/app-kit": "https://cdn.jsdelivr.net/npm/@openlibsdev/app-kit@1.0.0/src/app-kit/app-kit.js",
+      "@openlibsdev/app-kit/shared/": "https://cdn.jsdelivr.net/npm/@openlibsdev/app-kit@1.0.0/src/shared/",
+      "@imagemagick/magick-wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/index.js",
+      "@imagemagick/magick-wasm/magick.wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/magick.wasm",
+      "@popperjs/core": "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/+esm",
+      "@simonwep/pickr": "https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.10.2/dist/pickr.min.mjs",
+      "@simonwep/pickr/dist/themes/classic.min.css": "https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.10.2/dist/themes/classic.min.css",
+      "bootstrap": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.esm.min.js",
+      "dejavu-fonts/": "https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/",
+      "fabric": "https://esm.sh/fabric@5.3.0",
+      "google-fonts/": "https://fonts.googleapis.com/",
+      "harfbuzzjs": "https://cdn.jsdelivr.net/npm/harfbuzzjs@1.6.4/dist/index.mjs",
+      "imagetracerjs": "https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/+esm",
+      "jspdf": "https://cdn.jsdelivr.net/npm/jspdf@4.2.1/+esm"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="container py-3">
+    <div data-ol-mount></div>
+  </main>
+  <script type="module">
+    import { init } from "@openlibsdev/image-editor/ui";
+    const app = await init({ lang: "en" });
+  </script>
+</body>
+</html>
+```
+
+`init(options)` builds the app and resolves with it (`App` in `ui.d.ts`):
+
+- `lang` — the language of its texts, one of the 29 below; `"en"` by default;
+- `mount` — where it goes: an element or a CSS selector; by default the element with `data-ol-mount`, else the end of `<body>`;
+- `template` — the address of your own template (see below).
+
+The running app: `app.setLang("de")`, `app.log("ok", "Done")`, `app.project()` (the project as an object), `app.exportProject()`, `app.openProject(data)`, `app.t(key)` …
+
+### Language and theme
+
+The texts come in 29 languages: `ar`, `bo`, `ca`, `cs`, `de`, `en`, `es`, `eu`, `fa`, `fr`, `he`, `hi`, `hr`, `hu`, `id`, `is`, `it`, `ja`, `ko`, `pl`, `pt`, `pt-BR`, `ro`, `ru`, `sq`, `tr`, `uk`, `zh-Hans`, `zh-Hant`. Switch without a reload with `app.setLang(code)` or with the event the OpenLibs apps listen to:
+
+```js
+document.dispatchEvent(new CustomEvent("app:lang", { detail: { code: "de" } }));
+```
+
+The app sets `<html lang dir>`: Arabic, Hebrew and Persian go right to left.
+
+The light or dark look is Bootstrap's `data-bs-theme` on `<html>`. After you switch it, tell the app, so that what it draws itself (canvases, previews) follows:
+
+```js
+document.documentElement.setAttribute("data-bs-theme", "dark");
+document.dispatchEvent(new CustomEvent("app:theme", { detail: { mode: "dark", dark: true } }));
+```
+
+### The template
+
+The app's markup is `src/image-editor_tpl.html`: blocks (`<template data-block="name">`) that go into App-Kit's frame — the title bar, the toolbar, the "Settings" and "Result" cards, the windows. Its texts are keys (`data-i18n="key"`), filled from `src/locales/<lang>.json`.
+
+- **One block of your own**: put `<template data-block="name">…</template>` into your page; the app takes it instead of its own.
+- **A template of your own**: copy `src/image-editor_tpl.html`, change it, and pass its address: `init({ template: "/my/image-editor_tpl.html" })`.
+- **Only some blocks**: a template that builds on this one gives only the blocks it changes: `<template data-extends="@openlibsdev/image-editor/src/image-editor_tpl.html"></template>` and then its blocks (the address is found through the import map).
+
+Keep the `id` and `data-*` attributes the code uses; the classes and the layout are yours. The common styles are `src/shared/layout.css` of App-Kit (linked by the app when the page does not), its own are in `src/image-editor.css`.
+
+### Demo
+
+`demo/index.html` is a page with the app, a light / dark switch and a language menu. Serve the package folder and open it:
+
+```sh
+npx serve .
+# then http://localhost:3000/demo/
+```
+
+It loads the package's own files from `../src/` and the rest from jsDelivr.
 
 ## Dependencies
 
 | Package | Version | License |
 |---|---|---|
+| [@imagemagick/magick-wasm](https://github.com/dlemstra/magick-wasm) | 0.0.35 | Apache-2.0 |
+| [@popperjs/core](https://github.com/floating-ui/floating-ui) | 2.11.8 | MIT |
+| [@simonwep/pickr](https://github.com/simonwep/pickr#readme) | 1.10.2 | MIT |
+| [bootstrap](https://getbootstrap.com/) | 5.3.9 | MIT |
+| [bootstrap-icons](https://icons.getbootstrap.com/) | 1.11.3 | MIT |
+| [dejavu-fonts-ttf](https://dejavu-fonts.github.io/) | 2.37.3 | Bitstream-Vera |
+| [fabric](https://github.com/fabricjs/fabric.js) | 5.3.0 | MIT |
+| [Google Fonts](https://fonts.google.com/) |  | OFL-1.1 (each font its own) |
+| [harfbuzzjs](https://www.npmjs.com/package/harfbuzzjs) |  | ? |
+| [imagetracerjs](https://github.com/jankovicsandras/imagetracerjs#readme) | 1.2.6 | Unlicense |
+| [jspdf](https://github.com/parallax/jsPDF) | 4.2.1 | MIT |
 
-| `@openlibsdev/font-forge` | `^1.0.0` | MIT |
-| `@openlibsdev/image-forge` | `^1.0.0` | MIT |
-
-
-Every third-party component and its license: https://openlibs.dev/en/licenses/
-
-
-## Browser support
-
-Current Chrome, Edge, Firefox and Safari (desktop and mobile). The library is an ES module and needs a browser or a bundler that resolves bare imports.
-
+Each is loaded from its own address (jsDelivr, esm.sh, unpkg or the import map you give); this package holds none of their files.
 
 ## License
 
-MIT © OpenLibsDev. Third-party dependencies keep their own licenses (listed above).
+MIT © 2026 OpenLibs team · [openlibs.dev](https://openlibs.dev)

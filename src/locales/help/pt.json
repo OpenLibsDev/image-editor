@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Ecrã e ferramentas",
+   "A área de trabalho com a sua barra de ferramentas está à direita (em cima num telemóvel) e os separadores Propriedades e Camadas à esquerda (em baixo num telemóvel). Ferramentas: seleção, pincel, borracha, conta-gotas, linha, seta, retângulo, elipse, triângulo, estrela, caneta (curvas), texto e recorte. Arraste na área de trabalho para desenhar uma forma."
+  ],
+  [
+   "Cores e pincel",
+   "Contorno e Preenchimento têm cada um um botão de cor e um campo para um nome de cor do ImageMagick; «Preencher formas» ativa o preenchimento. Escolha um pincel (lápis, spray ou círculos), a sua espessura e opacidade."
+  ],
+  [
+   "Texto",
+   "Clique com a ferramenta de texto e escreva. Com um texto selecionado, o bloco de texto define o texto, o tipo de letra (ou o seu próprio ficheiro de tipo de letra), o tamanho, negrito, itálico, sublinhado, o alinhamento, o espaçamento entre letras e a altura da linha."
+  ],
+  [
+   "Objetos e alinhamento",
+   "Trazer para a frente, enviar para trás, duplicar, espelhar, eliminar, agrupar e desagrupar e adicionar uma sombra. Alinhe objetos à esquerda, ao centro, à direita, em cima, ao meio ou em baixo, ou distribua-os uniformemente."
+  ],
+  [
+   "Gradientes, mistura e filtros",
+   "Aplique um gradiente de duas cores com um ângulo, escolha um modo de mistura e adicione formas da biblioteca. Para imagens: preto e branco, sépia, inverter, vintage, desfocar, brilho, contraste e saturação."
+  ],
+  [
+   "Área de trabalho, vista e camadas",
+   "Defina a cor ou a transparência do fundo e o tamanho da área de trabalho; a grelha, o ajuste e as guias ajudam a posicionar. Faça zoom com os botões sob a área de trabalho ou passe a ecrã inteiro. O separador Camadas lista cada objeto: selecione-o, oculte-o, bloqueie-o, reordene-o ou elimine-o."
+  ],
+  [
+   "Exportação e projetos",
+   "Exportar guarda PNG (com transparência), JPEG, SVG ou o projeto (.json); Importar abre um projeto ou uma imagem. O trabalho não guardado pode ser restaurado na janela Importar."
+  ],
+  [
+   "Atalhos de teclado",
+   "A letra junto ao nome de cada ferramenta seleciona-a; Delete ou Backspace — remover o objeto selecionado; Ctrl+Z / Ctrl+Y — anular / refazer; Esc — cancelar."
+  ]
+ ]
+}

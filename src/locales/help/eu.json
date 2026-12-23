@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Pantaila eta tresnak",
+   "Oihala bere tresna-barrarekin eskuinean dago (telefonoan goian), Propietateak eta Geruzak fitxak ezkerrean (telefonoan behean). Tresnak: hautapena, pintzela, borragoma, tanta-kontagailua, lerroa, gezia, laukizuzena, elipsea, triangelua, izarra, luma (kurbak), testua eta moztea. Arrastatu oihalaren gainean forma bat marrazteko."
+  ],
+  [
+   "Koloreak eta pintzela",
+   "Trazuak eta Betegarriak kolore-botoi bat eta ImageMagick kolore-izen baterako eremu bat dituzte; «Bete formak» aukerak betegarria aktibatzen du. Aukeratu pintzel bat (arkatza, spraya edo zirkuluak), lodiera eta opakutasuna."
+  ],
+  [
+   "Testua",
+   "Egin klik testu-tresnarekin eta idatzi. Testu bat hautatuta dagoenean, testu-blokeak testua, letra-tipoa (edo zure letra-tipo fitxategia), tamaina, lodia, etzana, azpimarratua, lerrokadura, letren arteko tartea eta lerro-altuera ezartzen ditu."
+  ],
+  [
+   "Objektuak eta lerrokadura",
+   "Ekarri aurrera, eraman atzera, bikoiztu, ispilatu, ezabatu, taldekatu eta taldea desegin eta gehitu itzala. Lerrokatu objektuak ezkerrera, erdira, eskuinera, goian, erdian edo behean, edo banatu berdin."
+  ],
+  [
+   "Gradienteak, nahasketa eta iragazkiak",
+   "Aplikatu bi koloreko gradiente bat angelu batean, aukeratu nahasketa modu bat eta gehitu liburutegiko formak. Irudientzat: zuri-beltza, sepia, alderantzikatu, vintage, lausotzea, distira, kontrastea eta saturazioa."
+  ],
+  [
+   "Oihala, ikuspegia eta geruzak",
+   "Ezarri atzeko planoaren kolorea edo gardentasuna eta oihalaren tamaina; saretak, atxikitzeak eta gidek kokatzen laguntzen dute. Egin zoom oihalaren azpiko botoiekin edo pasa pantaila osora. Geruzak fitxak objektu guztiak erakusten ditu: hautatu, ezkutatu, blokeatu, ordenatu edo ezabatu."
+  ],
+  [
+   "Esportazioa eta proiektuak",
+   "Esportatuk PNG (gardentasunarekin), JPEG, SVG edo proiektua (.json) gordetzen du; Inportatuk proiektu edo irudi bat irekitzen du. Gorde gabeko lana Inportatu leihoan berreskura daiteke."
+  ],
+  [
+   "Laster-teklak",
+   "Tresnaren izenaren ondoko letrak tresna hori hautatzen du; Delete edo Backspace — kendu hautatutako objektua; Ctrl+Z / Ctrl+Y — desegin / berregin; Esc — utzi."
+  ]
+ ]
+}

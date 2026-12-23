@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Ekran i narzędzia",
+   "Obszar roboczy z paskiem narzędzi jest po prawej (na telefonie u góry), karty Właściwości i Warstwy po lewej (na telefonie u dołu). Narzędzia: zaznaczanie, pędzel, gumka, pipeta, linia, strzałka, prostokąt, elipsa, trójkąt, gwiazda, pióro (krzywe), tekst i kadrowanie. Przeciągnij po obszarze roboczym, aby narysować kształt."
+  ],
+  [
+   "Kolory i pędzel",
+   "Obrys i Wypełnienie mają przycisk koloru i pole na nazwę koloru ImageMagick; „Wypełniaj kształty” włącza wypełnienie. Wybierz pędzel (ołówek, spray lub koła), jego grubość i krycie."
+  ],
+  [
+   "Tekst",
+   "Kliknij narzędziem tekstu i pisz. Gdy tekst jest zaznaczony, blok tekstu ustawia treść, czcionkę (lub własny plik czcionki), rozmiar, pogrubienie, kursywę, podkreślenie, wyrównanie, odstęp między literami i wysokość wiersza."
+  ],
+  [
+   "Obiekty i wyrównanie",
+   "Przesuń do przodu, do tyłu, duplikuj, odbij, usuń, grupuj i rozgrupuj oraz dodaj cień. Wyrównuj obiekty do lewej, do środka, do prawej, do góry, do połowy lub do dołu albo rozmieszczaj je równomiernie."
+  ],
+  [
+   "Gradienty, mieszanie i filtry",
+   "Zastosuj dwukolorowy gradient pod kątem, wybierz tryb mieszania i dodawaj kształty z biblioteki. Dla obrazów: czarno-biały, sepia, odwrócenie, vintage, rozmycie, jasność, kontrast i nasycenie."
+  ],
+  [
+   "Obszar roboczy, widok i warstwy",
+   "Ustaw kolor lub przezroczystość tła i rozmiar obszaru roboczego; siatka, przyciąganie i prowadnice pomagają w rozmieszczeniu. Powiększaj przyciskami pod obszarem roboczym lub przejdź na pełny ekran. Karta Warstwy pokazuje każdy obiekt: zaznacz go, ukryj, zablokuj, zmień kolejność lub usuń."
+  ],
+  [
+   "Eksport i projekty",
+   "Eksport zapisuje PNG (z przezroczystością), JPEG, SVG lub projekt (.json); Import otwiera projekt lub obraz. Niezapisaną pracę można przywrócić w oknie Importu."
+  ],
+  [
+   "Skróty klawiszowe",
+   "Litera obok nazwy narzędzia wybiera to narzędzie; Delete lub Backspace — usuń zaznaczony obiekt; Ctrl+Z / Ctrl+Y — cofnij / ponów; Esc — anuluj."
+  ]
+ ]
+}

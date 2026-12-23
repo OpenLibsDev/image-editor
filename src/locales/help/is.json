@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Skjár og verkfæri",
+   "Striginn með verkfærastikunni er hægra megin (efst í síma), flipar Eiginleikar og Lög vinstra megin (neðst í síma). Verkfæri: val, pensill, strokleður, litadropi, lína, ör, rétthyrningur, sporbaugur, þríhyrningur, stjarna, penni (ferlar), texti og skurður. Dragðu yfir strigann til að teikna form."
+  ],
+  [
+   "Litir og pensill",
+   "Útlína og Fylling eru hvor með litahnapp og reit fyrir litaheiti ImageMagick; „Fylla form“ kveikir á fyllingu. Veldu pensil (blýantur, úði eða hringir), breidd hans og ógegnsæi."
+  ],
+  [
+   "Texti",
+   "Smelltu með textaverkfærinu og skrifaðu. Þegar texti er valinn stillir textareiturinn textann, letrið (eða þína eigin leturskrá), stærð, feitletrað, skáletrað, undirstrikað, jöfnun, stafabil og línuhæð."
+  ],
+  [
+   "Hlutir og jöfnun",
+   "Færa fram, senda aftur, afrita, spegla, eyða, flokka og afflokka og bæta við skugga. Jafnaðu hluti til vinstri, á miðju, til hægri, efst, í miðju eða neðst, eða dreifðu þeim jafnt."
+  ],
+  [
+   "Litbrigði, blöndun og síur",
+   "Settu tveggja lita litbrigði í horni, veldu blöndunarham og bættu við formum úr safninu. Fyrir myndir: svarthvítt, sepía, viðsnúningur, vintage, móða, birta, birtuskil og litmettun."
+  ],
+  [
+   "Strigi, sýn og lög",
+   "Stilltu lit eða gegnsæi bakgrunnsins og stærð strigans; hnitanet, smellur og hjálparlínur hjálpa við staðsetningu. Notaðu aðdrátt með hnöppunum undir striganum eða farðu á allan skjáinn. Flipinn Lög sýnir hvern hlut: veldu hann, feldu, læstu, endurraðaðu eða eyddu honum."
+  ],
+  [
+   "Útflutningur og verkefni",
+   "Flytja út vistar PNG (með gegnsæi), JPEG, SVG eða verkefnið (.json); Flytja inn opnar verkefni eða mynd. Óvistaða vinnu má endurheimta í glugganum Flytja inn."
+  ],
+  [
+   "Flýtilyklar",
+   "Stafurinn við heiti verkfæris velur það; Delete eða Backspace — fjarlægja valinn hlut; Ctrl+Z / Ctrl+Y — afturkalla / endurgera; Esc — hætta við."
+  ]
+ ]
+}

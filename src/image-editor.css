@@ -1,0 +1,41 @@
+/* image-editor: only what Bootstrap utilities and the frame (src/shared/layout.css) do not cover; the rest of the
+   styling is Bootstrap classes in image-editor_tpl.html, as in the other apps. */
+
+/* the "Result" card is the canvas: it takes the screen height, the canvas fits into it */
+[data-ol-app="image-editor"] #olResult{display:flex;flex-direction:column;height:70vh;min-height:380px;overflow:hidden}
+@media (min-width:992px){[data-ol-app="image-editor"] #olResult{height:calc(100vh - 24px)}}
+[data-ol-app="image-editor"] #olResult .ol-result-body{flex:1 1 auto;min-height:0;padding:0;display:flex;flex-direction:column}
+.canvas-scroll{min-height:0;min-width:0}
+/* the canvas full screen: the settings are hidden */
+[data-ol-app].ie-full #olSettings{display:none}
+
+/* checkerboard under a transparent canvas */
+.canvas-shell{--chk1:#fff;--chk2:#d4d6e0;background:var(--chk1) conic-gradient(var(--chk2) 25%,var(--chk1) 0 50%,var(--chk2) 0 75%,var(--chk1) 0) 0 0/20px 20px}
+[data-bs-theme="dark"] .canvas-shell{--chk1:#2b2d3a;--chk2:#1b1c26}
+.canvas-shell canvas{touch-action:none}
+
+/* button grids with equal columns */
+.ie-cols-2{grid-template-columns:repeat(2,1fr)}
+.ie-cols-3{grid-template-columns:repeat(3,1fr)}
+.ie-cols-4{grid-template-columns:repeat(4,1fr)}
+.ie-cols-6{grid-template-columns:repeat(6,1fr)}
+
+.ie-lbl{flex:0 0 66px}
+.ie-out{flex:0 0 40px;font-variant-numeric:tabular-nums}
+.ie-zoom{min-width:56px;font-variant-numeric:tabular-nums}
+.ie-swatch{width:22px;height:22px;cursor:pointer}
+.ie-toast{z-index:1080}
+
+/* layers: the selected object is marked */
+.layer{cursor:pointer}
+.layer.active{border-color:var(--bs-primary)!important;background:var(--bs-primary-bg-subtle)}
+.layer .thumb{width:40px;height:40px;background:#fff center/contain no-repeat}
+
+/* tiles three or four in a row on a phone: less padding and a smaller name, so that a long name fits (Розпилювач,
+   Прилипання); a tile of a picture and a name puts the picture over the name; a picture alone keeps its size */
+@media (max-width:575.98px){
+  .ie-cols-3>.btn,.ie-cols-4>.btn{--bs-btn-padding-x:.25rem;hyphens:auto}
+  .ie-cols-3>.btn:not(:has(.bi)),.ie-cols-4>.btn:not(:has(.bi)){font-size:.75rem}
+  .ie-cols-3>.btn.d-inline-flex:has(>span),.ie-cols-4>.btn.d-inline-flex:has(>span){flex-direction:column;row-gap:.125rem}
+  .ie-cols-3>.btn.d-inline-flex>span,.ie-cols-4>.btn.d-inline-flex>span{font-size:.75rem;max-width:100%}
+}

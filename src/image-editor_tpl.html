@@ -1,0 +1,284 @@
+<!--
+  image-editor_tpl.html — the template of the image editor: its blocks in App-Kit's frame
+  (app-kit/app-kit_tpl.html: the title bar, toolbar, heading, the "Settings" and "Result" cards, the windows).
+  image-editor_ui.js puts it into the page; on the site the server renders the same markup (_inc/tpl.php).
+  Texts: data-i18n keys of locales/<lang>.json. A block of the same name in the page (image-editor.html) replaces the block here.
+-->
+
+<!-- the tools above the canvas -->
+<template data-block="result-bar">
+  <div class="d-flex flex-nowrap flex-lg-wrap align-items-center justify-content-lg-center gap-1 p-2 border-bottom overflow-x-auto flex-shrink-0" role="toolbar">
+    <button type="button" class="tool btn btn-outline-secondary border-0 flex-shrink-0 active" data-tool="select" title="Select (V)" data-i18n-title="tool_select" data-i18n-label="tool_select" aria-label="Select (V)"><i class="bi bi-cursor" aria-hidden="true"></i></button>
+    <button type="button" class="tool btn btn-outline-secondary border-0 flex-shrink-0" data-tool="brush" title="Brush (B)" data-i18n-title="tool_brush" data-i18n-label="tool_brush" aria-label="Brush (B)"><i class="bi bi-pencil-fill" aria-hidden="true"></i></button>
+    <button type="button" class="tool btn btn-outline-secondary border-0 flex-shrink-0" data-tool="eraser" title="Eraser (E)" data-i18n-title="tool_eraser" data-i18n-label="tool_eraser" aria-label="Eraser (E)"><i class="bi bi-eraser-fill" aria-hidden="true"></i></button>
+    <button type="button" class="tool btn btn-outline-secondary border-0 flex-shrink-0" data-tool="pipette" title="Eyedropper (I)" data-i18n-title="tool_pipette" data-i18n-label="tool_pipette" aria-label="Eyedropper (I)"><i class="bi bi-eyedropper" aria-hidden="true"></i></button>
+    <div class="vr mx-1 flex-shrink-0"></div>
+    <button type="button" class="tool btn btn-outline-secondary border-0 flex-shrink-0" data-tool="line" title="Line (L)" data-i18n-title="tool_line" data-i18n-label="tool_line" aria-label="Line (L)"><i class="bi bi-slash-lg" aria-hidden="true"></i></button>
+    <button type="button" class="tool btn btn-outline-secondary border-0 flex-shrink-0" data-tool="arrow" title="Arrow (A)" data-i18n-title="tool_arrow" data-i18n-label="tool_arrow" aria-label="Arrow (A)"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+    <button type="button" class="tool btn btn-outline-secondary border-0 flex-shrink-0" data-tool="rect" title="Rectangle (R)" data-i18n-title="tool_rect" data-i18n-label="tool_rect" aria-label="Rectangle (R)"><i class="bi bi-square" aria-hidden="true"></i></button>
+    <button type="button" class="tool btn btn-outline-secondary border-0 flex-shrink-0" data-tool="circle" title="Ellipse (C)" data-i18n-title="tool_circle" data-i18n-label="tool_circle" aria-label="Ellipse (C)"><i class="bi bi-circle" aria-hidden="true"></i></button>
+    <button type="button" class="tool btn btn-outline-secondary border-0 flex-shrink-0" data-tool="triangle" title="Triangle (T)" data-i18n-title="tool_triangle" data-i18n-label="tool_triangle" aria-label="Triangle (T)"><i class="bi bi-triangle" aria-hidden="true"></i></button>
+    <button type="button" class="tool btn btn-outline-secondary border-0 flex-shrink-0" data-tool="star" title="Star (S)" data-i18n-title="tool_star" data-i18n-label="tool_star" aria-label="Star (S)"><i class="bi bi-star" aria-hidden="true"></i></button>
+    <button type="button" class="tool btn btn-outline-secondary border-0 flex-shrink-0" data-tool="pen" title="Pen / curves (P)" data-i18n-title="tool_pen" data-i18n-label="tool_pen" aria-label="Pen / curves (P)"><i class="bi bi-vector-pen" aria-hidden="true"></i></button>
+    <button type="button" class="tool btn btn-outline-secondary border-0 flex-shrink-0" data-tool="text" title="Text (X)" data-i18n-title="tool_text" data-i18n-label="tool_text" aria-label="Text (X)"><i class="bi bi-fonts" aria-hidden="true"></i></button>
+    <div class="vr mx-1 flex-shrink-0"></div>
+    <button type="button" class="tool btn btn-outline-secondary border-0 flex-shrink-0" data-tool="crop" title="Crop canvas" data-i18n-title="tool_crop" data-i18n-label="tool_crop" aria-label="Crop canvas"><i class="bi bi-crop" aria-hidden="true"></i></button>
+    <button type="button" class="tool btn btn-outline-secondary border-0 flex-shrink-0" id="tClear" title="Clear canvas" data-i18n-title="clear_t" data-i18n-label="clear_t" aria-label="Clear canvas"><i class="bi bi-trash3" aria-hidden="true"></i></button>
+  </div>
+</template>
+
+<!-- the canvas (on a checkerboard where it is transparent); the bars of the crop and pen tools over it -->
+<template data-block="result">
+  <div class="flex-grow-1 position-relative overflow-hidden d-flex flex-column bg-body-secondary" id="workspace">
+    <div class="canvas-scroll flex-grow-1 overflow-hidden d-flex"><div class="canvas-shell m-auto flex-shrink-0 shadow-sm rounded overflow-hidden lh-1"><canvas id="c"></canvas></div></div>
+    <div class="position-absolute top-0 start-50 translate-middle-x mt-3 z-3 card card-body flex-row align-items-center gap-2 p-2 small shadow-sm d-none" id="cropBar">
+      <span data-i18n="crop_hint">Adjust the area and confirm</span>
+      <button type="button" class="btn btn-sm btn-primary" id="cropApply" data-i18n="crop">Crop</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="cropCancel" data-i18n="cancel">Cancel</button>
+    </div>
+    <div class="position-absolute top-0 start-50 translate-middle-x mt-3 z-3 card card-body flex-row align-items-center gap-2 p-2 small shadow-sm d-none" id="penBar">
+      <span data-i18n="pen_hint">Click adds a point · double-click finishes · Esc cancels</span>
+      <button type="button" class="btn btn-sm btn-primary" id="penDone" data-i18n="done">Done</button>
+    </div>
+  </div>
+</template>
+
+<!-- zoom and full screen -->
+<template data-block="result-foot">
+  <div class="d-flex justify-content-center p-2 border-top bg-body flex-shrink-0">
+    <div class="btn-group btn-group-sm">
+      <button type="button" class="btn btn-outline-secondary" id="zOut" title="Zoom out" data-i18n-title="zoom_out" data-i18n-label="zoom_out" aria-label="Zoom out"><i class="bi bi-dash-lg" aria-hidden="true"></i></button>
+      <span class="btn btn-outline-secondary pe-none ie-zoom" id="zVal" aria-live="polite">100%</span>
+      <button type="button" class="btn btn-outline-secondary" id="zIn" title="Zoom in" data-i18n-title="zoom_in" data-i18n-label="zoom_in" aria-label="Zoom in"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>
+      <button type="button" class="btn btn-outline-secondary" id="zFit" title="Fit canvas to screen" data-i18n-title="fit_t" data-i18n-label="fit_t" aria-label="Fit canvas to screen"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></button>
+      <!-- the canvas full screen (the settings hidden), and back -->
+      <button type="button" class="btn btn-outline-secondary" id="btnFull" title="Canvas full screen" data-i18n-title="full_enter" data-i18n-label="full_enter" aria-label="Canvas full screen" aria-pressed="false"><i class="bi bi-fullscreen" data-full="off" aria-hidden="true"></i><i class="bi bi-fullscreen-exit d-none" data-full="on" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</template>
+
+<template data-block="settings">
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-palette" aria-hidden="true"></i><span data-i18n="colors">Colors</span></summary>
+    <div class="ol-sec-body">
+      <div class="d-grid gap-2">
+        <div><label class="form-label small mb-1" for="strokeColor" data-i18n="stroke">Stroke</label><input type="color" class="form-control form-control-color" id="strokeColor" value="#5b5be6"></div>
+        <div><label class="form-label small mb-1" for="fillColor" data-i18n="fill">Fill</label><input type="color" class="form-control form-control-color" id="fillColor" value="#a78bfa"></div>
+      </div>
+      <div class="form-check form-switch mt-2"><input class="form-check-input" type="checkbox" id="fillOn"><label class="form-check-label small" for="fillOn" data-i18n="fill_on">Fill shapes</label></div>
+      <!-- quick colors: one "swatch" piece per color -->
+      <div class="d-flex flex-wrap gap-1 mt-2" id="palette"></div>
+    </div>
+  </details>
+
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-brush" aria-hidden="true"></i><span data-i18n="brush">Brush</span></summary>
+    <div class="ol-sec-body">
+      <div class="d-grid gap-2 ie-cols-3" id="brushTypes">
+        <button type="button" class="btn btn-sm btn-outline-secondary active" data-brush="pencil" data-i18n="pencil">Pencil</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-brush="spray" data-i18n="spray">Spray</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-brush="circle" data-i18n="circles">Circles</button>
+      </div>
+      <div class="d-grid gap-2 ie-cols-4 mt-2" id="brushPresets">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-size="2">2</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-size="6">6</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-size="16">16</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-size="34">34</button>
+      </div>
+      <div class="d-flex align-items-center gap-2 mb-2 mt-2"><label class="small text-secondary ie-lbl mb-0" for="brushSize" data-i18n="width">Width</label><input type="range" class="form-range" id="brushSize" min="1" max="120" value="6"><output class="small text-end ie-out" id="brushOut" for="brushSize">6</output></div>
+      <div class="d-flex align-items-center gap-2"><label class="small text-secondary ie-lbl mb-0" for="opacity" data-i18n="opacity">Opacity</label><input type="range" class="form-range" id="opacity" min="5" max="100" value="100"><output class="small text-end ie-out" id="opacityOut" for="opacity">100</output></div>
+    </div>
+  </details>
+
+  <!-- shown while a text is selected -->
+  <details class="ol-sec d-none" id="textSection" open>
+    <summary><i class="bi bi-fonts" aria-hidden="true"></i><span data-i18n="text">Text</span></summary>
+    <div class="ol-sec-body">
+      <!-- the shared "Text and font" block (shared/text-font.js) -->
+      <div id="ieTextFont"></div>
+      <div id="ieTextAlign">
+        <button type="button" class="btn btn-sm btn-outline-secondary w-100" id="tAlign" data-i18n-title="align_t" data-i18n-label="align_t" title="Text alignment" aria-label="Text alignment">
+          <i class="bi bi-text-left" data-align="left" aria-hidden="true"></i><i class="bi bi-text-center d-none" data-align="center" aria-hidden="true"></i><i class="bi bi-text-right d-none" data-align="right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </details>
+
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-bounding-box" aria-hidden="true"></i><span data-i18n="object">Object</span></summary>
+    <div class="ol-sec-body">
+      <div class="d-grid gap-2 ie-cols-3">
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="oFront" title="Bring to front" data-i18n-title="obj_front" data-i18n-label="obj_front" aria-label="Bring to front"><i class="bi bi-front" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="oBack" title="Send to back" data-i18n-title="obj_back" data-i18n-label="obj_back" aria-label="Send to back"><i class="bi bi-back" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="oDup" title="Duplicate" data-i18n-title="obj_dup" data-i18n-label="obj_dup" aria-label="Duplicate"><i class="bi bi-copy" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="oFlipH" title="Flip horizontally" data-i18n-title="flip_h" data-i18n-label="flip_h" aria-label="Flip horizontally"><i class="bi bi-symmetry-vertical" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="oFlipV" title="Flip vertically" data-i18n-title="flip_v" data-i18n-label="flip_v" aria-label="Flip vertically"><i class="bi bi-symmetry-horizontal" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="oDel" title="Delete" data-i18n-title="obj_del" data-i18n-label="obj_del" aria-label="Delete"><i class="bi bi-trash3" aria-hidden="true"></i></button>
+      </div>
+      <div class="d-grid gap-2 ie-cols-3 mt-2">
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="oGroup" title="Group" data-i18n-title="group_t" data-i18n-label="group_t" aria-label="Group"><i class="bi bi-collection" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="oUngroup" title="Ungroup" data-i18n-title="ungroup_t" data-i18n-label="ungroup_t" aria-label="Ungroup"><i class="bi bi-diagram-2" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="oShadow" title="Shadow" data-i18n-title="shadow_t" data-i18n-label="shadow_t" aria-label="Shadow"><i class="bi bi-layers-half" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </details>
+
+  <details class="ol-sec">
+    <summary><i class="bi bi-align-start" aria-hidden="true"></i><span data-i18n="align">Alignment</span></summary>
+    <div class="ol-sec-body">
+      <div class="d-grid gap-2 ie-cols-6">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-align="left" title="Align left" data-i18n-title="al_left" data-i18n-label="al_left" aria-label="Align left"><i class="bi bi-align-start" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-align="center" title="Align center" data-i18n-title="al_center" data-i18n-label="al_center" aria-label="Align center"><i class="bi bi-align-center" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-align="right" title="Align right" data-i18n-title="al_right" data-i18n-label="al_right" aria-label="Align right"><i class="bi bi-align-end" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-align="top" title="Align top" data-i18n-title="al_top" data-i18n-label="al_top" aria-label="Align top"><i class="bi bi-align-top" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-align="middle" title="Align middle" data-i18n-title="al_middle" data-i18n-label="al_middle" aria-label="Align middle"><i class="bi bi-align-middle" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-align="bottom" title="Align bottom" data-i18n-title="al_bottom" data-i18n-label="al_bottom" aria-label="Align bottom"><i class="bi bi-align-bottom" aria-hidden="true"></i></button>
+      </div>
+      <div class="d-grid gap-2 ie-cols-2 mt-2">
+        <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex justify-content-center align-items-center gap-1" data-align="dist-h"><i class="bi bi-distribute-horizontal" aria-hidden="true"></i><span data-i18n="dist_h">Distribute H</span></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex justify-content-center align-items-center gap-1" data-align="dist-v"><i class="bi bi-distribute-vertical" aria-hidden="true"></i><span data-i18n="dist_v">Distribute V</span></button>
+      </div>
+    </div>
+  </details>
+
+  <details class="ol-sec">
+    <summary><i class="bi bi-paint-bucket" aria-hidden="true"></i><span data-i18n="fill_blend">Fill and blending</span></summary>
+    <div class="ol-sec-body">
+      <div class="d-grid gap-2">
+        <div><label class="form-label small mb-1" for="gradC1" data-i18n="color1">Color 1</label><input type="color" class="form-control form-control-color" id="gradC1" value="#6d5efc"></div>
+        <div><label class="form-label small mb-1" for="gradC2" data-i18n="color2">Color 2</label><input type="color" class="form-control form-control-color" id="gradC2" value="#ec4899"></div>
+      </div>
+      <div class="d-flex align-items-center gap-2 mb-2 mt-2"><label class="small text-secondary ie-lbl mb-0" for="gradAngle" data-i18n="angle">Angle</label><input type="range" class="form-range" id="gradAngle" min="0" max="360" value="90"><output class="small text-end ie-out" id="gradOut" for="gradAngle">90</output></div>
+      <div class="d-grid gap-2 ie-cols-2">
+        <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex justify-content-center align-items-center gap-1" id="gradApply"><i class="bi bi-paint-bucket" aria-hidden="true"></i><span data-i18n="gradient">Gradient</span></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="gradClear" data-i18n="remove">Remove</button>
+      </div>
+      <label class="visually-hidden" for="blendMode" data-i18n="fill_blend">Fill and blending</label>
+      <select class="form-select form-select-sm mt-2" id="blendMode">
+        <option value="source-over" data-i18n="bl_normal">Blend: normal</option>
+        <option value="multiply" data-i18n="bl_multiply">Multiply</option>
+        <option value="screen" data-i18n="bl_screen">Screen</option>
+        <option value="overlay" data-i18n="bl_overlay">Overlay</option>
+        <option value="darken" data-i18n="bl_darken">Darken</option>
+        <option value="lighten" data-i18n="bl_lighten">Lighten</option>
+        <option value="color-dodge" data-i18n="bl_dodge">Color dodge</option>
+        <option value="difference" data-i18n="bl_difference">Difference</option>
+        <option value="exclusion" data-i18n="bl_exclusion">Exclusion</option>
+        <option value="hue" data-i18n="bl_hue">Hue</option>
+      </select>
+    </div>
+  </details>
+
+  <details class="ol-sec">
+    <summary><i class="bi bi-pentagon" aria-hidden="true"></i><span data-i18n="shape_lib">Shape library</span></summary>
+    <div class="ol-sec-body">
+      <!-- one "shape" piece per shape of image-editor.js -->
+      <div class="d-grid gap-2 ie-cols-6" id="shapeLib"></div>
+    </div>
+  </details>
+
+  <details class="ol-sec">
+    <summary><i class="bi bi-magic" aria-hidden="true"></i><span data-i18n="filters">Filters</span><span class="text-secondary fw-normal text-lowercase" data-i18n="filters_note">(image)</span></summary>
+    <div class="ol-sec-body">
+      <div class="d-grid gap-2 ie-cols-3">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-filter="grayscale" data-i18n="f_gray">B/W</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-filter="sepia" data-i18n="f_sepia">Sepia</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-filter="invert" data-i18n="f_invert">Invert</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-filter="vintage" data-i18n="f_vintage">Vintage</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-filter="blur" data-i18n="f_blur">Blur</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-filter="reset" title="Reset" data-i18n-title="filter_reset" data-i18n-label="filter_reset" aria-label="Reset"><i class="bi bi-x-circle" aria-hidden="true"></i></button>
+      </div>
+      <div class="d-flex align-items-center gap-2 mb-2 mt-2"><label class="small text-secondary ie-lbl mb-0" for="adj-brightness" data-i18n="brightness">Brightness</label><input type="range" class="form-range adj" id="adj-brightness" data-adj="brightness" min="-100" max="100" value="0"><output class="small text-end ie-out" for="adj-brightness">0</output></div>
+      <div class="d-flex align-items-center gap-2 mb-2"><label class="small text-secondary ie-lbl mb-0" for="adj-contrast" data-i18n="contrast">Contrast</label><input type="range" class="form-range adj" id="adj-contrast" data-adj="contrast" min="-100" max="100" value="0"><output class="small text-end ie-out" for="adj-contrast">0</output></div>
+      <div class="d-flex align-items-center gap-2"><label class="small text-secondary ie-lbl mb-0" for="adj-saturation" data-i18n="saturation">Saturation</label><input type="range" class="form-range adj" id="adj-saturation" data-adj="saturation" min="-100" max="100" value="0"><output class="small text-end ie-out" for="adj-saturation">0</output></div>
+    </div>
+  </details>
+
+  <details class="ol-sec">
+    <summary><i class="bi bi-grid-3x3" aria-hidden="true"></i><span data-i18n="view">View</span></summary>
+    <div class="ol-sec-body">
+      <div class="d-grid gap-2 ie-cols-3">
+        <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex justify-content-center align-items-center gap-1" id="gridToggle" aria-pressed="false"><i class="bi bi-grid-3x3" aria-hidden="true"></i><span data-i18n="grid">Grid</span></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex justify-content-center align-items-center gap-1" id="snapToggle" aria-pressed="false"><i class="bi bi-magnet" aria-hidden="true"></i><span data-i18n="snap">Snap</span></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex justify-content-center align-items-center gap-1" id="guideToggle" aria-pressed="false"><i class="bi bi-distribute-vertical" aria-hidden="true"></i><span data-i18n="guides">Guides</span></button>
+      </div>
+    </div>
+  </details>
+
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-aspect-ratio" aria-hidden="true"></i><span data-i18n="canvas">Canvas</span></summary>
+    <div class="ol-sec-body">
+      <div class="form-label small mb-1" data-i18n="bg">Background</div>
+      <!-- the shared "Background" block (image-forge_ui.js, the same in every app) -->
+      <div id="bgBlock"></div>
+      <label class="visually-hidden" for="sizePreset" data-i18n="canvas_size">Canvas size…</label>
+      <select class="form-select form-select-sm mt-2" id="sizePreset">
+        <option value="" data-i18n="canvas_size">Canvas size…</option>
+        <option value="screen" data-i18n="fit_screen">Fit the screen</option>
+        <option value="image" data-i18n="fit_image">The image's size</option>
+        <option value="1080x1080" data-i18n="post">Post 1080×1080</option>
+        <option value="1080x1920" data-i18n="story">Story 1080×1920</option>
+        <option value="1920x1080">HD 1920×1080</option>
+        <option value="1280x720">Widescreen 1280×720</option>
+        <option value="794x1123">A4 794×1123</option>
+      </select>
+      <div class="d-flex align-items-center gap-2 mt-2">
+        <label class="visually-hidden" for="cw" data-i18n="width">Width</label><input type="number" class="form-control form-control-sm" id="cw" value="1000" min="100">
+        <span class="text-secondary" aria-hidden="true">×</span>
+        <label class="visually-hidden" for="ch" data-i18n="height">Height</label><input type="number" class="form-control form-control-sm" id="ch" value="640" min="100">
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="applySize">OK</button>
+      </div>
+    </div>
+  </details>
+
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-layers" aria-hidden="true"></i><span data-i18n="tab_layers">Layers</span></summary>
+    <div class="ol-sec-body">
+      <!-- one "layer" piece per object, the top one first; "layers-empty" when there is none -->
+      <div id="layersList"></div>
+    </div>
+  </details>
+
+  <p class="small text-secondary px-3 py-2 mb-0 d-none d-lg-block" data-i18n="keys_line">V select · B brush · E eraser · I eyedropper · L/A/R/C/T/S shapes · P pen · X text · Del delete · Ctrl+Z/Y undo · Ctrl+C/V copy · Ctrl+G group. Wheel zooms, Alt+drag pans.</p>
+</template>
+
+<!-- Import: a picture onto the canvas, or a project -->
+<template data-block="import-body">
+  <button id="btnUpload" type="button" class="btn btn-outline-primary w-100 mb-3 d-inline-flex justify-content-center align-items-center gap-1" data-bs-dismiss="modal"><i class="bi bi-image" aria-hidden="true"></i><span data-i18n="add_image">Add an image</span></button>
+  <div class="mb-3">
+    <label class="form-label" for="importProject" data-i18n="importProject">Project file (.json)</label>
+    <input id="importProject" type="file" class="form-control" accept="application/json,.json">
+  </div>
+  <button id="restoreWork" type="button" class="btn btn-outline-primary w-100 d-inline-flex justify-content-center align-items-center gap-1" data-bs-dismiss="modal" disabled><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span data-i18n="restoreWork">Restore unsaved work</span></button>
+  <div id="restoreWorkInfo" class="form-text text-center"></div>
+</template>
+
+<!-- the picture file; a short message over the canvas -->
+<template data-block="modals-extra">
+  <input type="file" id="fileInput" accept="image/*,.heic,.heif,.avif,.jxl,.tif,.tiff,.psd,.xcf,.ico,.cur,.bmp,.dds,.exr,.hdr,.tga,.pcx,.ppm,.pgm,.pbm,.pnm,.jp2,.j2k,.dng,.cr2,.cr3,.nef,.arw,.orf,.rw2,.raf,.svg" hidden>
+  <div class="position-fixed top-0 start-50 translate-middle-x mt-5 pe-none ie-toast"><div class="badge rounded-pill text-bg-primary fs-6 fw-normal shadow opacity-0" id="toast" role="status"></div></div>
+</template>
+
+<!-- ===== pieces: image-editor_ui.js copies them (app.piece()) ===== -->
+
+<!-- a quick color -->
+<template data-block="swatch"><button type="button" class="ie-swatch border rounded-1 p-0"></button></template>
+
+<!-- a shape of the shape library: the path is image-editor.js's -->
+<template data-block="shape"><button type="button" class="btn btn-sm btn-outline-secondary"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d=""/></svg></button></template>
+
+<!-- one object of the canvas: its picture, its name (double click: rename), its buttons -->
+<template data-block="layer">
+  <div class="layer d-flex align-items-center gap-2 p-1 mb-1 border rounded">
+    <div class="thumb border rounded flex-shrink-0"></div>
+    <div class="lname flex-grow-1 small text-truncate"></div>
+    <div class="acts d-flex flex-shrink-0">
+      <button type="button" class="btn btn-sm btn-link text-body p-1" data-a="vis" title="Show or hide" data-i18n-title="layer_vis" data-i18n-label="layer_vis" aria-label="Show or hide"><i class="bi bi-eye" data-state="on" aria-hidden="true"></i><i class="bi bi-eye-slash d-none" data-state="off" aria-hidden="true"></i></button>
+      <button type="button" class="btn btn-sm btn-link text-body p-1" data-a="lock" title="Lock or unlock" data-i18n-title="layer_lock" data-i18n-label="layer_lock" aria-label="Lock or unlock"><i class="bi bi-unlock" data-state="on" aria-hidden="true"></i><i class="bi bi-lock-fill d-none" data-state="off" aria-hidden="true"></i></button>
+      <button type="button" class="btn btn-sm btn-link text-body p-1" data-a="up" title="Bring forward" data-i18n-title="layer_up" data-i18n-label="layer_up" aria-label="Bring forward"><i class="bi bi-chevron-up" aria-hidden="true"></i></button>
+      <button type="button" class="btn btn-sm btn-link text-body p-1" data-a="down" title="Send backward" data-i18n-title="layer_down" data-i18n-label="layer_down" aria-label="Send backward"><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+      <button type="button" class="btn btn-sm btn-link text-body p-1" data-a="del" title="Delete" data-i18n-title="obj_del" data-i18n-label="obj_del" aria-label="Delete"><i class="bi bi-x" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</template>
+<template data-block="layers-empty"><div class="small text-secondary text-center py-4" data-i18n-html="layers_empty">No objects yet.<br>Draw a shape or add an image.</div></template>

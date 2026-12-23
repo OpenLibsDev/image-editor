@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Ekran ve araçlar",
+   "Araç çubuğuyla birlikte tuval sağda (telefonda üstte), Özellikler ve Katmanlar sekmeleri soldadır (telefonda altta). Araçlar: seçim, fırça, silgi, damlalık, çizgi, ok, dikdörtgen, elips, üçgen, yıldız, kalem (eğriler), metin ve kırpma. Şekil çizmek için tuvalde sürükleyin."
+  ],
+  [
+   "Renkler ve fırça",
+   "Kenarlık ve Dolgu'nun her birinde bir renk düğmesi ve ImageMagick renk adı için bir alan vardır; «Şekilleri doldur» dolguyu açar. Bir fırça (kurşun kalem, sprey veya daireler), kalınlığını ve opaklığını seçin."
+  ],
+  [
+   "Metin",
+   "Metin aracıyla tıklayıp yazın. Bir metin seçiliyken metin bloğu metni, yazı tipini (veya kendi yazı tipi dosyanızı), boyutu, kalın, italik, altı çizili, hizalamayı, harf aralığını ve satır yüksekliğini ayarlar."
+  ],
+  [
+   "Nesneler ve hizalama",
+   "Öne getir, arkaya gönder, çoğalt, çevir, sil, grupla ve grubu çöz, gölge ekle. Nesneleri sola, ortaya, sağa, üste, ortaya veya alta hizalayın ya da eşit dağıtın."
+  ],
+  [
+   "Degradeler, karıştırma ve filtreler",
+   "Bir açıyla iki renkli degrade uygulayın, bir karıştırma modu seçin ve kitaplıktan şekiller ekleyin. Görüntüler için: siyah beyaz, sepya, ters çevir, vintage, bulanıklık, parlaklık, kontrast ve doygunluk."
+  ],
+  [
+   "Tuval, görünüm ve katmanlar",
+   "Arka plan rengini veya saydamlığını ve tuval boyutunu ayarlayın; ızgara, yapıştırma ve kılavuzlar yerleştirmeye yardımcı olur. Tuvalin altındaki düğmelerle yakınlaştırın veya tam ekrana geçin. Katmanlar sekmesi her nesneyi listeler: seçin, gizleyin, kilitleyin, sırasını değiştirin veya silin."
+  ],
+  [
+   "Dışa aktarma ve projeler",
+   "Dışa aktar PNG (saydamlıkla), JPEG, SVG veya projeyi (.json) kaydeder; İçe aktar bir proje veya görüntü açar. Kaydedilmemiş iş İçe aktar penceresinden geri yüklenebilir."
+  ],
+  [
+   "Klavye kısayolları",
+   "Araç adının yanındaki harf o aracı seçer; Delete veya Backspace — seçili nesneyi kaldır; Ctrl+Z / Ctrl+Y — geri al / yinele; Esc — iptal."
+  ]
+ ]
+}

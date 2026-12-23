@@ -1,9 +1,10 @@
-// Type definitions for @openlibsdev/image-editor 1.0.1
-// Generated from the library's own exports by tools/build_repos.py. Documentation: https://openlibs.dev/en/lib/image-editor/
+// Type definitions for @openlibsdev/image-editor 1.1.0: the library (src/image-editor.js).
+// Made from the library's own exports. Documentation: https://openlibs.dev/en/lib/image-editor/
+
 /** Data and helpers of the image editor: color palette, shapes, color conversion and named colors in 29 languages. */
 declare const ImageEditor: {
   /** Name and version of the library: {name, version}. */
-  readonly APP: Record<string, any>;
+  readonly APP: { readonly name: string; readonly version: string; readonly created?: string; readonly [key: string]: any };
   /** Names of the object properties saved with a project besides the standard ones (name, lock, id, blend mode). */
   readonly EXTRA: readonly any[];
   /** Default layer names by object type (rectangle, ellipse, text, image, group, …). */

@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Écran et outils",
+   "La zone de travail et sa barre d’outils sont à droite (en haut sur un téléphone), les onglets Propriétés et Calques à gauche (en bas sur un téléphone). Outils : sélection, pinceau, gomme, pipette, ligne, flèche, rectangle, ellipse, triangle, étoile, plume (courbes), texte et recadrage. Faites glisser sur la zone de travail pour dessiner une forme."
+  ],
+  [
+   "Couleurs et pinceau",
+   "Contour et Remplissage ont chacun un bouton de couleur et un champ pour un nom de couleur ImageMagick ; « Remplir les formes » active le remplissage. Choisissez un pinceau (crayon, spray ou cercles), sa largeur et son opacité."
+  ],
+  [
+   "Texte",
+   "Cliquez avec l’outil texte et tapez. Quand un texte est sélectionné, le bloc de texte règle le texte, la police (ou votre propre fichier de police), la taille, gras, italique, souligné, l’alignement, l’espacement des lettres et la hauteur de ligne."
+  ],
+  [
+   "Objets et alignement",
+   "Mettre au premier plan, à l’arrière-plan, dupliquer, retourner, supprimer, grouper et dégrouper, ajouter une ombre. Alignez les objets à gauche, au centre, à droite, en haut, au milieu ou en bas, ou répartissez-les uniformément."
+  ],
+  [
+   "Dégradés, fusion et filtres",
+   "Appliquez un dégradé de deux couleurs selon un angle, choisissez un mode de fusion et ajoutez des formes de la bibliothèque. Pour les images : noir et blanc, sépia, inversion, vintage, flou, luminosité, contraste et saturation."
+  ],
+  [
+   "Zone de travail, affichage et calques",
+   "Réglez la couleur ou la transparence de l’arrière-plan et la taille de la zone de travail ; la grille, le magnétisme et les repères aident au placement. Zoomez avec les boutons sous la zone de travail ou passez en plein écran. L’onglet Calques liste chaque objet : sélectionnez-le, masquez-le, verrouillez-le, réordonnez-le ou supprimez-le."
+  ],
+  [
+   "Export et projets",
+   "Exporter enregistre en PNG (avec transparence), JPEG, SVG ou le projet (.json) ; Importer ouvre un projet ou une image. Le travail non enregistré peut être restauré depuis la fenêtre Importer."
+  ],
+  [
+   "Raccourcis clavier",
+   "La lettre à côté du nom d’un outil le sélectionne ; Suppr ou Retour arrière — supprimer l’objet sélectionné ; Ctrl+Z / Ctrl+Y — annuler / rétablir ; Échap — annuler."
+  ]
+ ]
+}

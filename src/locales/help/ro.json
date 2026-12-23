@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Ecran și instrumente",
+   "Zona de lucru cu bara ei de instrumente este în dreapta (sus pe telefon), filele Proprietăți și Straturi în stânga (jos pe telefon). Instrumente: selecție, pensulă, radieră, pipetă, linie, săgeată, dreptunghi, elipsă, triunghi, stea, peniță (curbe), text și decupare. Trageți pe zona de lucru pentru a desena o formă."
+  ],
+  [
+   "Culori și pensulă",
+   "Contur și Umplere au fiecare un buton de culoare și un câmp pentru un nume de culoare ImageMagick; „Umple formele” activează umplerea. Alegeți o pensulă (creion, spray sau cercuri), grosimea și opacitatea ei."
+  ],
+  [
+   "Text",
+   "Faceți clic cu instrumentul text și scrieți. Cu un text selectat, blocul de text stabilește textul, fontul (sau propriul fișier de font), dimensiunea, aldin, cursiv, subliniat, alinierea, spațierea între litere și înălțimea rândului."
+  ],
+  [
+   "Obiecte și aliniere",
+   "Aduceți în față, trimiteți în spate, duplicați, oglindiți, ștergeți, grupați și degrupați, adăugați o umbră. Aliniați obiectele la stânga, la centru, la dreapta, sus, la mijloc sau jos, ori distribuiți-le uniform."
+  ],
+  [
+   "Degradeuri, amestecare și filtre",
+   "Aplicați un degradeu în două culori sub un unghi, alegeți un mod de amestecare și adăugați forme din bibliotecă. Pentru imagini: alb-negru, sepia, inversare, vintage, estompare, luminozitate, contrast și saturație."
+  ],
+  [
+   "Zona de lucru, vizualizare și straturi",
+   "Setați culoarea sau transparența fundalului și dimensiunea zonei de lucru; grila, alinierea automată și ghidajele ajută la poziționare. Măriți cu butoanele de sub zona de lucru sau treceți pe ecran complet. Fila Straturi arată fiecare obiect: selectați-l, ascundeți-l, blocați-l, reordonați-l sau ștergeți-l."
+  ],
+  [
+   "Export și proiecte",
+   "Exportul salvează PNG (cu transparență), JPEG, SVG sau proiectul (.json); Importul deschide un proiect sau o imagine. Munca nesalvată poate fi restaurată în fereastra Import."
+  ],
+  [
+   "Comenzi rapide de la tastatură",
+   "Litera de lângă numele unui instrument îl selectează; Delete sau Backspace — elimină obiectul selectat; Ctrl+Z / Ctrl+Y — anulare / refacere; Esc — renunțare."
+  ]
+ ]
+}

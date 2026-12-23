@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Pantalla i eines",
+   "El llenç amb la seva barra d’eines és a la dreta (a dalt en un telèfon) i les pestanyes Propietats i Capes a l’esquerra (a baix en un telèfon). Eines: selecció, pinzell, goma, comptagotes, línia, fletxa, rectangle, el·lipse, triangle, estrella, ploma (corbes), text i retall. Arrossegueu sobre el llenç per dibuixar una forma."
+  ],
+  [
+   "Colors i pinzell",
+   "Contorn i Emplenament tenen cadascun un botó de color i un camp per a un nom de color d’ImageMagick; «Emplena les formes» activa l’emplenament. Trieu un pinzell (llapis, esprai o cercles), el gruix i l’opacitat."
+  ],
+  [
+   "Text",
+   "Feu clic amb l’eina de text i escriviu. Amb un text seleccionat, el bloc de text fixa el text, el tipus de lletra (o el vostre fitxer de tipus de lletra), la mida, negreta, cursiva, subratllat, l’alineació, l’espaiat entre lletres i l’alçada de línia."
+  ],
+  [
+   "Objectes i alineació",
+   "Porta endavant, envia enrere, duplica, volteja, suprimeix, agrupa i desagrupa i afegeix una ombra. Alineeu els objectes a l’esquerra, al centre, a la dreta, a dalt, al mig o a baix, o distribuïu-los uniformement."
+  ],
+  [
+   "Degradats, fusió i filtres",
+   "Apliqueu un degradat de dos colors amb un angle, trieu un mode de fusió i afegiu formes de la biblioteca. Per a imatges: blanc i negre, sèpia, inverteix, vintage, desenfocament, brillantor, contrast i saturació."
+  ],
+  [
+   "Llenç, visualització i capes",
+   "Fixeu el color o la transparència del fons i la mida del llenç; la quadrícula, l’ajust i les guies ajuden a col·locar. Feu zoom amb els botons de sota el llenç o passeu a pantalla completa. La pestanya Capes mostra cada objecte: seleccioneu-lo, amagueu-lo, bloquegeu-lo, reordeneu-lo o suprimiu-lo."
+  ],
+  [
+   "Exportació i projectes",
+   "Exporta desa PNG (amb transparència), JPEG, SVG o el projecte (.json); Importa obre un projecte o una imatge. La feina no desada es pot restaurar des de la finestra Importa."
+  ],
+  [
+   "Dreceres de teclat",
+   "La lletra al costat del nom de cada eina la selecciona; Supr o Retrocés — eliminar l’objecte seleccionat; Ctrl+Z / Ctrl+Y — desfer / refer; Esc — cancel·lar."
+  ]
+ ]
+}

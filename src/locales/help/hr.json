@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Zaslon i alati",
+   "Platno s alatnom trakom je desno (na mobitelu gore), kartice Svojstva i Slojevi lijevo (na mobitelu dolje). Alati: odabir, kist, gumica, pipeta, crta, strelica, pravokutnik, elipsa, trokut, zvijezda, pero (krivulje), tekst i obrezivanje. Povucite po platnu da nacrtate oblik."
+  ],
+  [
+   "Boje i kist",
+   "Obrub i Ispuna imaju gumb za boju i polje za naziv boje ImageMagick; „Ispunjavaj oblike” uključuje ispunu. Odaberite kist (olovka, sprej ili krugovi), njegovu debljinu i neprozirnost."
+  ],
+  [
+   "Tekst",
+   "Kliknite alatom za tekst i tipkajte. Kad je tekst odabran, blok teksta postavlja tekst, font (ili vlastitu datoteku fonta), veličinu, podebljano, kurziv, podcrtano, poravnanje, razmak slova i visinu retka."
+  ],
+  [
+   "Objekti i poravnanje",
+   "Pomakni naprijed, pošalji natrag, dupliciraj, zrcali, izbriši, grupiraj i razgrupiraj te dodaj sjenu. Poravnajte objekte lijevo, po sredini, desno, gore, u sredinu ili dolje, ili ih ravnomjerno rasporedite."
+  ],
+  [
+   "Prijelazi, stapanje i filtri",
+   "Primijenite dvobojni prijelaz pod kutom, odaberite način stapanja i dodajte oblike iz biblioteke. Za slike: crno-bijelo, sepija, inverzija, vintage, zamućenje, svjetlina, kontrast i zasićenost."
+  ],
+  [
+   "Platno, prikaz i slojevi",
+   "Postavite boju ili prozirnost pozadine i veličinu platna; rešetka, prianjanje i vodilice pomažu pri postavljanju. Zumirajte gumbima ispod platna ili prijeđite na cijeli zaslon. Kartica Slojevi prikazuje svaki objekt: odaberite ga, sakrijte, zaključajte, promijenite redoslijed ili izbrišite."
+  ],
+  [
+   "Izvoz i projekti",
+   "Izvoz sprema PNG (s prozirnošću), JPEG, SVG ili projekt (.json); Uvoz otvara projekt ili sliku. Nespremljeni rad može se vratiti u prozoru Uvoza."
+  ],
+  [
+   "Tipkovnički prečaci",
+   "Slovo pored naziva alata odabire taj alat; Delete ili Backspace — ukloni odabrani objekt; Ctrl+Z / Ctrl+Y — poništi / ponovi; Esc — odustani."
+  ]
+ ]
+}

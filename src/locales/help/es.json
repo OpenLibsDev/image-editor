@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Pantalla y herramientas",
+   "El lienzo con su barra de herramientas está a la derecha (arriba en un teléfono) y las pestañas Propiedades y Capas a la izquierda (abajo en un teléfono). Herramientas: selección, pincel, borrador, cuentagotas, línea, flecha, rectángulo, elipse, triángulo, estrella, pluma (curvas), texto y recorte. Arrastra sobre el lienzo para dibujar una forma."
+  ],
+  [
+   "Colores y pincel",
+   "Contorno y Relleno tienen cada uno un botón de color y un campo para un nombre de color de ImageMagick; «Rellenar formas» activa el relleno. Elige un pincel (lápiz, spray o círculos), su grosor y su opacidad."
+  ],
+  [
+   "Texto",
+   "Haz clic con la herramienta de texto y escribe. Con un texto seleccionado, el bloque de texto fija el texto, la fuente (o tu propio archivo de fuente), el tamaño, negrita, cursiva, subrayado, la alineación, el espaciado entre letras y la altura de línea."
+  ],
+  [
+   "Objetos y alineación",
+   "Traer adelante, enviar atrás, duplicar, voltear, eliminar, agrupar y desagrupar y añadir una sombra. Alinea los objetos a la izquierda, al centro, a la derecha, arriba, en medio o abajo, o distribúyelos de forma uniforme."
+  ],
+  [
+   "Degradados, fusión y filtros",
+   "Aplica un degradado de dos colores con un ángulo, elige un modo de fusión y añade formas de la biblioteca. Para imágenes: blanco y negro, sepia, invertir, vintage, desenfoque, brillo, contraste y saturación."
+  ],
+  [
+   "Lienzo, vista y capas",
+   "Fija el color o la transparencia del fondo y el tamaño del lienzo; la cuadrícula, el ajuste y las guías ayudan a colocar. Haz zoom con los botones bajo el lienzo o pasa a pantalla completa. La pestaña Capas muestra cada objeto: selecciónalo, ocúltalo, bloquéalo, reordénalo o elimínalo."
+  ],
+  [
+   "Exportación y proyectos",
+   "Exportar guarda PNG (con transparencia), JPEG, SVG o el proyecto (.json); Importar abre un proyecto o una imagen. El trabajo sin guardar se puede restaurar desde la ventana Importar."
+  ],
+  [
+   "Atajos de teclado",
+   "La letra junto al nombre de cada herramienta la selecciona; Supr o Retroceso — eliminar el objeto seleccionado; Ctrl+Z / Ctrl+Y — deshacer / rehacer; Esc — cancelar."
+  ]
+ ]
+}

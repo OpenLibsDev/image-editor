@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Képernyő és eszközök",
+   "A vászon az eszköztárával jobb oldalon van (telefonon felül), a Tulajdonságok és Rétegek lap bal oldalon (telefonon alul). Eszközök: kijelölés, ecset, radír, pipetta, vonal, nyíl, téglalap, ellipszis, háromszög, csillag, toll (görbék), szöveg és vágás. Húzzon a vásznon egy alakzat rajzolásához."
+  ],
+  [
+   "Színek és ecset",
+   "A Körvonal és a Kitöltés egy-egy színgombbal és ImageMagick-színnév mezővel rendelkezik; az „Alakzatok kitöltése” bekapcsolja a kitöltést. Válasszon ecsetet (ceruza, spray vagy körök), vastagságot és átlátszatlanságot."
+  ],
+  [
+   "Szöveg",
+   "Kattintson a szöveg eszközzel, és gépeljen. Kijelölt szövegnél a szövegblokk állítja a szöveget, a betűtípust (vagy saját betűtípusfájlt), a méretet, félkövért, dőltet, aláhúzást, az igazítást, a betűközt és a sormagasságot."
+  ],
+  [
+   "Objektumok és igazítás",
+   "Előrehozás, hátraküldés, megkettőzés, tükrözés, törlés, csoportosítás és bontás, árnyék hozzáadása. Igazítsa az objektumokat balra, középre, jobbra, felülre, középre vagy alulra, vagy ossza el őket egyenletesen."
+  ],
+  [
+   "Színátmenetek, keverés és szűrők",
+   "Alkalmazzon kétszínű színátmenetet egy szögben, válasszon keverési módot, és adjon hozzá alakzatokat a könyvtárból. Képekhez: fekete-fehér, szépia, negatív, vintage, elmosás, fényerő, kontraszt és telítettség."
+  ],
+  [
+   "Vászon, nézet és rétegek",
+   "Állítsa be a háttér színét vagy átlátszóságát és a vászon méretét; a rács, az illesztés és a segédvonalak segítik az elhelyezést. Nagyítson a vászon alatti gombokkal, vagy váltson teljes képernyőre. A Rétegek lap minden objektumot mutat: jelölje ki, rejtse el, zárolja, rendezze át vagy törölje."
+  ],
+  [
+   "Exportálás és projektek",
+   "Az Exportálás PNG (átlátszósággal), JPEG, SVG formátumba vagy projektként (.json) ment; az Importálás projektet vagy képet nyit meg. A nem mentett munka az Importálás ablakban visszaállítható."
+  ],
+  [
+   "Billentyűparancsok",
+   "Az eszköz neve melletti betű kiválasztja az eszközt; Delete vagy Backspace — a kijelölt objektum törlése; Ctrl+Z / Ctrl+Y — visszavonás / újra; Esc — mégse."
+  ]
+ ]
+}
