@@ -542,7 +542,7 @@ function start(onChange) {
       const el=piece('layer');
       el.classList.toggle('active',o===active);
       let thumb='';try{thumb=o.toDataURL({format:'png',multiplier:Math.min(1,40/Math.max(o.getScaledWidth()||40,o.getScaledHeight()||40))});}catch(e){}
-      if(thumb)el.querySelector('.thumb').style.backgroundImage='url('+thumb+')';
+      if(thumb)el.querySelector('.thumb').style.setProperty('--thumb','url('+thumb+')');
       el.querySelector('.lname').textContent=o.name||T('obj');
       // the eye and the lock show the object's state (each button has both icons)
       const flip=(a,off)=>{const b=el.querySelector('[data-a="'+a+'"]');b.querySelector('[data-state="on"]').classList.toggle('d-none',off);b.querySelector('[data-state="off"]').classList.toggle('d-none',!off);b.setAttribute('aria-pressed',String(off));};

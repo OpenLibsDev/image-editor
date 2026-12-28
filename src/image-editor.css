@@ -29,7 +29,9 @@
 /* layers: the selected object is marked */
 .layer{cursor:pointer}
 .layer.active{border-color:var(--bs-primary)!important;background:var(--bs-primary-bg-subtle)}
-.layer .thumb{width:40px;height:40px;background:#fff center/contain no-repeat}
+/* a layer's thumbnail (--thumb, set by the UI) on the canvas's own checkerboard, light or dark: see-through parts as on the canvas */
+.layer .thumb{--chk1:#fff;--chk2:#d4d6e0;width:40px;height:40px;background:var(--thumb,none) center/contain no-repeat,var(--chk1) conic-gradient(var(--chk2) 25%,var(--chk1) 0 50%,var(--chk2) 0 75%,var(--chk1) 0) 0 0/8px 8px}
+[data-bs-theme="dark"] .layer .thumb{--chk1:#2b2d3a;--chk2:#1b1c26}
 
 /* tiles three or four in a row on a phone: less padding and a smaller name, so that a long name fits (Розпилювач,
    Прилипання); a tile of a picture and a name puts the picture over the name; a picture alone keeps its size */
