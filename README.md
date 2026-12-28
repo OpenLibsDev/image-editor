@@ -6,6 +6,13 @@
 
 [Live app](https://openlibs.dev/en/app/image-editor/) · [Documentation](https://openlibs.dev/en/lib/image-editor/) · [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/image-editor) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
 
+<a href="https://openlibs.dev/en/app/image-editor/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OpenLibsDev/image-editor/main/.github/screenshots/dark.png">
+    <img src="https://raw.githubusercontent.com/OpenLibsDev/image-editor/main/.github/screenshots/light.png" alt="Image editor: the app" width="880">
+  </picture>
+</a>
+
 `@openlibsdev/image-editor` is the code of the free [Image editor](https://openlibs.dev/en/app/image-editor/) app on OpenLibs, in two parts:
 
 - **the library** — `import ImageEditor from "@openlibsdev/image-editor"`: an ES module with no interface and no texts, for your own UI;
